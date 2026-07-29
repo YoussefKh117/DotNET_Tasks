@@ -11,7 +11,7 @@ using StudentPortalConsole.Models;
 namespace StudentPortalConsole.Migrations
 {
     [DbContext(typeof(StudentPortalContext))]
-    [Migration("20260729004754_InitialCreate")]
+    [Migration("20260729132700_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

@@ -22,8 +22,9 @@ namespace StudentPortalConsole
             Console.WriteLine("B2. Prints: 2 3 1 4 (in first-encountered order, not sorted)");
             Console.WriteLine("    because GroupBy does NOT sort the groups.");
             Console.WriteLine();
-            Console.WriteLine("B3. Prints: 2 because deferred execution includes the");
-            Console.WriteLine("    newly added student in the query result.");
+            Console.WriteLine("B3. Prints: 3 because deferred execution includes the");
+            Console.WriteLine("    newly added student in the query result. The query runs");
+            Console.WriteLine("    when Count() is called, AFTER the new student was added.");
             Console.WriteLine();
 
             // =========================================================
