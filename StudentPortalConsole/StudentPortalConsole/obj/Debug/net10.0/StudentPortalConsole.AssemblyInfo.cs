@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StudentPortalConsole")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bac112db0baf86a646715cdd4b2c4576cc9fcda3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a98f2384abc7b5d3f7b7db29c57180e7f787fb34")]
 [assembly: System.Reflection.AssemblyProductAttribute("StudentPortalConsole")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StudentPortalConsole")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

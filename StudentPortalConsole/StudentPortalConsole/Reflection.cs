@@ -108,3 +108,43 @@
  * 
  * ================================================================
  */
+
+
+/* ================================================================
+ * Lab 13 Reflection — Lab ID: 117
+ * Name: Youssef Khaled
+ * ================================================================
+ */
+
+//1.Lab ID and Derived Values:
+//   Lab ID: 117
+//   Part C GPA(EF): 3.0 + ((117 mod 7) × 0.1)
+//                  = 3.0 + (5 × 0.1)
+//                  = 3.5
+//   Part E OnDelete: 117 mod 2 = 1 → SetNull
+//   Part F Extra Courses: (117 mod 3) + 2
+//                        = 0 + 2
+//                        = 2
+
+//2. OnDelete Question (Part E):
+//   SetNull requires the foreign key to be nullable (int? InstructorId)
+//   When an instructor is deleted, their Courses' InstructorId becomes NULL.
+//   This preserves the courses while removing the instructor reference.
+//   The entity change: InstructorId changed from int to int?
+
+//3. Migration Rollback:
+//   No rollback needed - migrations applied successfully.
+//   If needed, commands would be:
+//   Update - Database < PreviousMigrationName >
+//   Remove - Migration
+
+//4.N + 1 vs Multiple Enumeration:
+//   Both cause unnecessary work - multiple round-trips or iterations.
+//   N+1: 1 + N queries to the database (without Include)
+//   Multiple Enumeration: 3 iterations over the same data in memory
+//   In Part F, without Include gave wrong counts (0 for all).
+//   With Include gave 1 query with correct counts.
+//   Fix: Use Include() or ToList() to cache results.
+//   Common solution: eager loading(Include) or explicit loading.
+
+//Done.

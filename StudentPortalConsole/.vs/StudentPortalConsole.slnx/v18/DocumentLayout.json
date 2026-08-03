@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|c:\\users\\legion\\downloads\\iti dotnet tasks\\dotnet_tasks\\studentportalconsole\\studentportalconsole\\reflection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|solutionrelative:studentportalconsole\\reflection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|c:\\users\\legion\\downloads\\iti dotnet tasks\\dotnet_tasks\\studentportalconsole\\studentportalconsole\\models\\instructor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|solutionrelative:studentportalconsole\\models\\instructor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|c:\\users\\legion\\downloads\\iti dotnet tasks\\dotnet_tasks\\studentportalconsole\\studentportalconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|solutionrelative:studentportalconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -13,10 +21,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|c:\\users\\legion\\downloads\\iti dotnet tasks\\dotnet_tasks\\studentportalconsole\\studentportalconsole\\models\\studentportalcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|solutionrelative:studentportalconsole\\models\\studentportalcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|c:\\users\\legion\\downloads\\iti dotnet tasks\\dotnet_tasks\\studentportalconsole\\studentportalconsole\\models\\instructor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|solutionrelative:studentportalconsole\\models\\instructor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|c:\\users\\legion\\downloads\\iti dotnet tasks\\dotnet_tasks\\studentportalconsole\\studentportalconsole\\models\\person.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -37,10 +41,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|c:\\users\\legion\\downloads\\iti dotnet tasks\\dotnet_tasks\\studentportalconsole\\studentportalconsole\\migrations\\20260729132700_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|solutionrelative:studentportalconsole\\migrations\\20260729132700_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|c:\\users\\legion\\downloads\\iti dotnet tasks\\dotnet_tasks\\studentportalconsole\\studentportalconsole\\reflection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BD2D360E-6EA5-81D8-C0B2-7C79DD69FB84}|StudentPortalConsole\\StudentPortalConsole.csproj|solutionrelative:studentportalconsole\\reflection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -50,11 +50,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Program.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Program.cs",
@@ -67,7 +67,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "StudentService.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Services\\StudentService.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Services\\StudentService.cs",
@@ -75,12 +75,11 @@
               "RelativeToolTip": "StudentPortalConsole\\Services\\StudentService.cs",
               "ViewState": "AgIAAHsAAAAAAAAAAAAAAIEAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-29T00:19:25.238Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-29T00:19:25.238Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "StudentPortalContext.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Models\\StudentPortalContext.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Models\\StudentPortalContext.cs",
@@ -88,12 +87,11 @@
               "RelativeToolTip": "StudentPortalConsole\\Models\\StudentPortalContext.cs",
               "ViewState": "AgIAABMAAAAAAAAAAAAkwCIAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-29T00:18:57.027Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-29T00:18:57.027Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "Instructor.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Models\\Instructor.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Models\\Instructor.cs",
@@ -106,7 +104,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Person.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Models\\Person.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Models\\Person.cs",
@@ -114,12 +112,11 @@
               "RelativeToolTip": "StudentPortalConsole\\Models\\Person.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-29T00:29:08.792Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-29T00:29:08.792Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "Course.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Models\\Course.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Models\\Course.cs",
@@ -127,12 +124,11 @@
               "RelativeToolTip": "StudentPortalConsole\\Models\\Course.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAAA4AAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-29T00:18:47.144Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-29T00:18:47.144Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Student.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Models\\Student.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Models\\Student.cs",
@@ -140,12 +136,11 @@
               "RelativeToolTip": "StudentPortalConsole\\Models\\Student.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAAwA8AAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-29T00:18:33.193Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-29T00:18:33.193Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "StudentPortalService.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Services\\StudentPortalService.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Services\\StudentPortalService.cs",
@@ -153,12 +148,24 @@
               "RelativeToolTip": "StudentPortalConsole\\Services\\StudentPortalService.cs",
               "ViewState": "AgIAADYAAAAAAAAAAAAAADoAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-02T22:50:06.599Z",
+              "WhenOpened": "2026-08-02T22:50:06.599Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Reflection.cs",
+              "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Reflection.cs",
+              "RelativeDocumentMoniker": "StudentPortalConsole\\Reflection.cs",
+              "ToolTip": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Reflection.cs",
+              "RelativeToolTip": "StudentPortalConsole\\Reflection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-29T00:19:43.237Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "20260729132700_InitialCreate.cs",
               "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Migrations\\20260729132700_InitialCreate.cs",
               "RelativeDocumentMoniker": "StudentPortalConsole\\Migrations\\20260729132700_InitialCreate.cs",
@@ -166,21 +173,7 @@
               "RelativeToolTip": "StudentPortalConsole\\Migrations\\20260729132700_InitialCreate.cs",
               "ViewState": "AgIAADAAAAAAAAAAAMAwwEgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-29T13:27:00.215Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Reflection.cs",
-              "DocumentMoniker": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Reflection.cs",
-              "RelativeDocumentMoniker": "StudentPortalConsole\\Reflection.cs",
-              "ToolTip": "C:\\Users\\LEGION\\Downloads\\ITI DotNET Tasks\\DotNET_Tasks\\StudentPortalConsole\\StudentPortalConsole\\Reflection.cs",
-              "RelativeToolTip": "StudentPortalConsole\\Reflection.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAXAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-29T00:19:43.237Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-29T13:27:00.215Z"
             }
           ]
         }
