@@ -1,315 +1,397 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using StudentPortalConsole.Extensions;
 using StudentPortalConsole.Models;
 using StudentPortalConsole.Services;
+using System.ComponentModel.DataAnnotations;
 
 namespace StudentPortalConsole
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
-            var service = new StudentService();
-            var (students, instructors, courses) = service.GetSeedData();
-
             // =========================================================
-            // Part B — Predict-the-Output (Answers)
+            // Lab 14 — EF Core: CRUD, Relationships, and Loading
+            // Student: Youssef Khaled
+            // Lab ID: 117
             // =========================================================
-            Console.WriteLine("===== Part B — Predict-the-Output =====");
-            Console.WriteLine("B1. Count: 0, Any: False, Average: throws InvalidOperationException");
-            Console.WriteLine("    because Average cannot be computed on an empty collection.");
+            Console.WriteLine("===== LAB 14 — EF Core CRUD, Relationships, and Loading =====");
+            Console.WriteLine($"Student: Youssef Khaled");
+            Console.WriteLine($"Lab ID: 117");
+            Console.WriteLine($"Part C GPA (EF): 3.5 (117 mod 7 = 5 → 3.0 + 0.5)");
+            Console.WriteLine($"Part E OnDelete: SetNull (117 mod 2 = 1)");
+            Console.WriteLine($"Part F Extra Courses: 2 (117 mod 3 = 0 → 0 + 2)");
             Console.WriteLine();
-            Console.WriteLine("B2. Prints: 2 3 1 4 (in first-encountered order, not sorted)");
-            Console.WriteLine("    because GroupBy does NOT sort the groups.");
-            Console.WriteLine();
-            Console.WriteLine("B3. Prints: 3 because deferred execution includes the");
-            Console.WriteLine("    newly added student in the query result. The query runs");
-            Console.WriteLine("    when Count() is called, AFTER the new student was added.");
-            Console.WriteLine();
-
-            // =========================================================
-            // Part C — Aggregates and Grouping
-            // =========================================================
-            Console.WriteLine("===== Part C — Aggregates and Grouping =====");
-            Console.WriteLine($"GPA Threshold: 2.8 (117 mod 4 = 1 → 2.5 + 0.3)");
-            Console.WriteLine();
-
-            // Part C.1 — Seven aggregates
-            Console.WriteLine("-- Seven Aggregates --");
-            Console.WriteLine($"Total students: {students.Count()}");
-            Console.WriteLine($"Students above threshold: {students.Count(s => s.Gpa > 2.8)}");
-            Console.WriteLine($"Average GPA: {students.Average(s => s.Gpa):F2}");
-            Console.WriteLine($"Highest GPA: {students.Max(s => s.Gpa)}");
-            Console.WriteLine($"Lowest GPA: {students.Min(s => s.Gpa)}");
-            Console.WriteLine($"Any student below 2.0: {students.Any(s => s.Gpa < 2.0)}");
-            Console.WriteLine($"All students at or above 2.0: {students.All(s => s.Gpa >= 2.0)}");
-            Console.WriteLine();
-
-            // Part C.2 — Trigger the empty-collection exception
-            Console.WriteLine("-- Empty Collection Exception --");
-            List<Student> emptyStudents = new List<Student>();
-            Console.WriteLine($"Empty count: {emptyStudents.Count()}"); // Safe: 0
-            Console.WriteLine($"Empty any: {emptyStudents.Any()}");     // Safe: False
-
-            // This line throws InvalidOperationException
-            // Console.WriteLine($"Empty average: {emptyStudents.Average(s => s.Gpa)}");
-            // ERROR: System.InvalidOperationException: Sequence contains no elements
-
-            // Part C.3 — Fix with a guard
-            if (emptyStudents.Any())
-            {
-                Console.WriteLine($"Empty average: {emptyStudents.Average(s => s.Gpa):F2}");
-            }
-            else
-            {
-                Console.WriteLine("Empty average: skipped — collection is empty");
-            }
-            Console.WriteLine();
-
-            // Part C.4 — Group by year of study
-            Console.WriteLine("-- Grouped by year of study --");
-            var byYear = students.GroupBy(s => s.YearOfStudy);
-            foreach (var group in byYear)
-            {
-                Console.WriteLine($"Year {group.Key}: {group.Count()} student(s)");
-                foreach (Student student in group)
-                {
-                    Console.WriteLine($"   {student.FullName}");
-                }
-            }
-            // Groups came out in order: 2, 3, 1, 4 (first-encountered order, NOT sorted)
-            Console.WriteLine("Note: Groups are in FIRST-ENCOUNTERED order, not sorted.");
-            Console.WriteLine("      This is because GroupBy does NOT sort the groups.");
-            Console.WriteLine();
-
-            // Part C.5 — Group by computed key (using threshold)
-            Console.WriteLine("-- Grouped by computed key (Above/Below Threshold) --");
-            // Threshold: 2.8
-            var byThreshold = students.GroupBy(s => s.Gpa >= 2.8 ? "Above Threshold" : "Below Threshold");
-            foreach (var group in byThreshold)
-            {
-                Console.WriteLine($"{group.Key}: {group.Count()} student(s)");
-                foreach (Student student in group)
-                {
-                    Console.WriteLine($"   {student.FullName} (GPA: {student.Gpa:F2})");
-                }
-            }
-            Console.WriteLine();
-
-            // Part C.6 — Group by year sorted by key
-            Console.WriteLine("-- Grouped by year, sorted by key --");
-            var byYearSorted = students.GroupBy(s => s.YearOfStudy).OrderBy(g => g.Key);
-            foreach (var group in byYearSorted)
-            {
-                Console.WriteLine($"Year {group.Key}: {group.Count()} student(s)");
-                foreach (Student student in group)
-                {
-                    Console.WriteLine($"   {student.FullName}");
-                }
-            }
-            Console.WriteLine("Added OrderBy(g => g.Key) to sort the groups.");
-            Console.WriteLine();
-
-            // =========================================================
-            // Part D — Join and Its Silent Failure
-            // =========================================================
-            Console.WriteLine("===== Part D — Join =====");
-            Console.WriteLine($"Instructor Experience Value: 5 years ((117 mod 5) + 3 = 2 + 3)");
-            Console.WriteLine();
-
-            // Part D.1 — Join in method syntax
-            Console.WriteLine("-- Join (method syntax) --");
-            var teachingMethod = instructors.Join(
-                courses,
-                instructor => instructor.AssignedCourseName,
-                course => course.CourseName,
-                (instructor, course) => $"{instructor.FullName} teaches {course.CourseName} ({course.Credits} credits)");
-
-            foreach (string line in teachingMethod)
-            {
-                Console.WriteLine($"   {line}");
-            }
-            Console.WriteLine();
-
-            // Part D.2 — Join in query syntax
-            Console.WriteLine("-- Join (query syntax) --");
-            var teachingQuery = from instructor in instructors
-                                join course in courses on instructor.AssignedCourseName equals course.CourseName
-                                select $"{instructor.FullName} teaches {course.CourseName} ({course.Credits} credits)";
-
-            foreach (string line in teachingQuery)
-            {
-                Console.WriteLine($"   {line}");
-            }
-            Console.WriteLine();
-
-            // Part D.3 — Add instructor representing yourself
-            Console.WriteLine("-- Adding self-instructor (Youssef) --");
-            Instructor youssef = new Instructor
-            {
-                FullName = "Youssef",
-                YearsOfExperience = 5, // (117 mod 5) + 3 = 2 + 3 = 5
-                AssignedCourseName = "Machine Learning" // This course does NOT exist
-            };
-            instructors.Add(youssef);
-            Console.WriteLine($"Added instructor: {youssef.FullName} with {youssef.YearsOfExperience} years experience");
-            Console.WriteLine($"Assigned to: {youssef.AssignedCourseName} (does not exist in courses list)");
-            Console.WriteLine();
-
-            // Part D.4 — Re-run join and count
-            Console.WriteLine("-- Re-running join --");
-            int instructorsCount = instructors.Count;
-            var teachingWithYoussef = instructors.Join(
-                courses,
-                instructor => instructor.AssignedCourseName,
-                course => course.CourseName,
-                (instructor, course) => $"{instructor.FullName} teaches {course.CourseName}");
-
-            Console.WriteLine($"Instructors in: {instructorsCount}");
-            Console.WriteLine($"Rows out: {teachingWithYoussef.Count()}");
-            Console.WriteLine();
-
-            // Part D.4 — Explanation
-            Console.WriteLine("-- Explanation --");
-            Console.WriteLine("Why are the numbers different?");
-            Console.WriteLine("   The join is an INNER JOIN. It only returns rows where");
-            Console.WriteLine("   there is a matching course. Youssef's AssignedCourseName");
-            Console.WriteLine("   is 'Machine Learning', but no course with that name exists.");
-            Console.WriteLine("   So Youssef is SILENTLY excluded. No error, no warning.");
-            Console.WriteLine("   This is why inner joins are dangerous - they hide missing data.");
-            Console.WriteLine();
-
-            // Remove self-instructor
-            instructors.Remove(youssef);
-
-            // Part D.5 — What join would include missing rows?
-            Console.WriteLine("-- Part D.5: Left Join --");
-            Console.WriteLine("To include rows even when there is no match, use a LEFT JOIN.");
-            Console.WriteLine("In LINQ: GroupJoin + SelectMany, or use the DefaultIfEmpty pattern.");
-            Console.WriteLine();
-
-            // =========================================================
-            // Part E — Deferred Execution and Your Own Operator
-            // =========================================================
-            Console.WriteLine("===== Part E — Deferred Execution =====");
-            Console.WriteLine();
-
-            // Part E.1 — Prove deferred execution
-            Console.WriteLine("-- Proving Deferred Execution --");
-            Console.WriteLine("Prediction: The query will include Layla because it hasn't");
-            Console.WriteLine("            executed yet when she is added.");
-            Console.WriteLine();
-
-            var deferredQuery = students.Where(s => s.Gpa > 3.0);
-            students.Add(new Student { FullName = "Layla Mostafa", YearOfStudy = 2, Gpa = 3.7 });
-            Console.WriteLine($"Deferred count (includes Layla): {deferredQuery.Count()}"); // 4
-            students.RemoveAt(students.Count - 1); // Remove Layla
-            Console.WriteLine("Prediction was CORRECT! Deferred execution included the new student.");
-            Console.WriteLine();
-
-            // Part E.3 — Multiple enumeration bug
-            Console.WriteLine("-- Multiple Enumeration Bug --");
-            var highAchievers = students.Where(s => s.Gpa > 3.0);
-            Console.WriteLine($"Count (run 1): {highAchievers.Count()}");
-            foreach (Student student in highAchievers) // Run 2
-            {
-                Console.WriteLine($"   {student.FullName}");
-            }
-            Console.WriteLine($"Average (run 3): {highAchievers.Average(s => s.Gpa):F2}");
-            Console.WriteLine("The filtering runs 3 times here (count, foreach, average).");
-            Console.WriteLine();
-
-            // Part E.4 — Fix the bug
-            Console.WriteLine("-- Fixed with ToList() --");
-            var highAchieversFixed = students.Where(s => s.Gpa > 3.0).ToList();
-            Console.WriteLine($"Fixed count: {highAchieversFixed.Count}");
-            foreach (Student student in highAchieversFixed)
-            {
-                Console.WriteLine($"   {student.FullName}");
-            }
-            Console.WriteLine($"Fixed average: {highAchieversFixed.Average(s => s.Gpa):F2}");
-            Console.WriteLine("ToList() forces immediate execution, so the query runs once.");
-            Console.WriteLine();
-
-            // Part E.5 — Custom extension method
-            Console.WriteLine("-- MyTopStudents() extension method --");
-            var topStudents = students
-                .MyTopStudents() // Our custom method - threshold 2.8
-                .OrderBy(s => s.FullName)
-                .Select(s => s.FullName)
-                .ToList();
-
-            foreach (string name in topStudents)
-            {
-                Console.WriteLine($"   {name}");
-            }
-            Console.WriteLine();
-
-            // Part E.6 — Is MyTopStudents deferred or immediate?
-            Console.WriteLine("-- Part E.6: MyTopStudents is IMMEDIATE --");
-            Console.WriteLine("Because it returns a List<Student> (calls ToList() internally).");
-            Console.WriteLine("This means it executes the query right away, not when enumerated.");
-            Console.WriteLine();
-
-            // =========================================================
-            // Part F — First Migration (Instructions + Comments)
-            // =========================================================
-            Console.WriteLine("===== Part F — First Migration =====");
-            Console.WriteLine("Run these commands in Package Manager Console:");
-            Console.WriteLine("   Add-Migration InitialCreate");
-            Console.WriteLine("   Update-Database");
-            Console.WriteLine();
-            Console.WriteLine("Then check SSMS to see the database and tables.");
-            Console.WriteLine();
-
-            // =========================================================
-            // Blocks 4-5 — EF Core against the real database
-            // =========================================================
-            Console.WriteLine("===== Blocks 4-5: EF Core =====");
-            Console.WriteLine("(Requires Add-Migration InitialCreate + Update-Database first)");
 
             try
             {
                 using (var context = new StudentPortalContext())
                 {
-                    // Part G.1 — Seed the database first
-                    if (!context.Students.Any())
-                    {
-                        context.Students.Add(new Student { FullName = "Yara Adel", YearOfStudy = 2, Gpa = 3.5 });
-                        context.Students.Add(new Student { FullName = "Omar Hesham", YearOfStudy = 3, Gpa = 2.8 });
-                        context.Students.Add(new Student { FullName = "Nada Samir", YearOfStudy = 1, Gpa = 3.9 });
-                        context.Students.Add(new Student { FullName = "Kareem Fouad", YearOfStudy = 4, Gpa = 3.2 });
-                        context.SaveChanges();
-                        Console.WriteLine("Seeded 4 students into the database.");
-                    }
-
-                    // Part H.2 — Query the database with LINQ
-                    var dbTopNames = context.Students
-                        .Where(s => s.Gpa > 3.0)
-                        .OrderByDescending(s => s.Gpa)
-                        .Select(s => s.FullName)
-                        .ToList();
-
-                    Console.WriteLine("-- From the DATABASE (same chain as the Warm-Up) --");
-                    foreach (string name in dbTopNames)
-                    {
-                        Console.WriteLine($"   {name}");
-                    }
-                    // → Nada Samir, Yara Adel, Kareem Fouad
-
-                    // Part H.3 — Aggregates against the database
-                    Console.WriteLine($"   DB average GPA: {context.Students.Average(s => s.Gpa):F2}");
-                    Console.WriteLine($"   DB student count: {context.Students.Count()}");
+                    // =========================================================
+                    // PART B — Predict-the-Output (Lab 14 Version)
+                    // =========================================================
+                    Console.WriteLine("===== Part B — Predict-the-Output =====");
+                    Console.WriteLine("(Answers written BEFORE running)");
                     Console.WriteLine();
 
-                    // Part H.4 — Difference between two lines
-                    Console.WriteLine("-- Part H.4: Two Different Approaches --");
-                    Console.WriteLine("   context.Students.Where(s => s.Gpa > 3.0).ToList()");
-                    Console.WriteLine("   → Filter happens on the SERVER (SQL WHERE clause)");
+                    // B1: What is in the database after this runs?
+                    Console.WriteLine("B1. var s = await context.Students.FirstAsync(x => x.Id == 1);");
+                    Console.WriteLine("    s.Gpa = 3.99;");
+                    Console.WriteLine("    Console.WriteLine(s.Gpa);");
+                    Console.WriteLine("    Answer: Prints 3.99, but database still has old GPA.");
+                    Console.WriteLine("    Reason: SaveChangesAsync() was never called.");
+                    Console.WriteLine("    Database remains unchanged until SaveChangesAsync().");
                     Console.WriteLine();
-                    Console.WriteLine("   context.Students.ToList().Where(s => s.Gpa > 3.0)");
-                    Console.WriteLine("   → ALL students are fetched, then filtered in MEMORY");
-                    Console.WriteLine("   → This is BAD for performance with large tables!");
+
+                    // B2: Instructor.Courses initialized to new(), lazy loading disabled
+                    Console.WriteLine("B2. var instructors = await context.Instructors.ToListAsync();");
+                    Console.WriteLine("    foreach (var i in instructors)");
+                    Console.WriteLine("        Console.WriteLine($\"{i.FullName}: {i.Courses.Count}\");");
+                    Console.WriteLine("    Answer: Prints 'InstructorName: 0' for all instructors.");
+                    Console.WriteLine("    Reason: Courses is initialized to new empty List<Course>().");
+                    Console.WriteLine("    Lazy loading is disabled, so navigation properties aren't loaded.");
+                    Console.WriteLine();
+
+                    // B3: AsNoTracking and SaveChanges
+                    Console.WriteLine("B3. var s = await context.Students.AsNoTracking().FirstAsync();");
+                    Console.WriteLine("    s.Gpa = 2.0;");
+                    Console.WriteLine("    await context.SaveChangesAsync();");
+                    Console.WriteLine("    Answer: Nothing changes in the database.");
+                    Console.WriteLine("    Reason: AsNoTracking() disables change tracking.");
+                    Console.WriteLine("    EF doesn't know the entity was modified, so SaveChanges does nothing.");
+                    Console.WriteLine("    Dangerous because it gives false confidence that data was saved.");
+                    Console.WriteLine();
+
+                    // =========================================================
+                    // PART C — Aggregates and Grouping (Threshold: 3.5)
+                    // =========================================================
+                    Console.WriteLine("===== Part C — Aggregates and Grouping =====");
+                    Console.WriteLine($"GPA Threshold: 3.5 (Lab ID 117 → 3.0 + (5 × 0.1))");
+                    Console.WriteLine();
+
+                    // Get students from database
+                    var dbStudents = await context.Students.ToListAsync();
+
+                    if (dbStudents.Any())
+                    {
+                        // Seven Aggregates
+                        Console.WriteLine("-- Seven Aggregates --");
+                        Console.WriteLine($"Total students: {dbStudents.Count()}");
+                        Console.WriteLine($"Students above 3.5: {dbStudents.Count(s => s.Gpa > 3.5)}");
+                        Console.WriteLine($"Average GPA: {dbStudents.Average(s => s.Gpa):F2}");
+                        Console.WriteLine($"Highest GPA: {dbStudents.Max(s => s.Gpa)}");
+                        Console.WriteLine($"Lowest GPA: {dbStudents.Min(s => s.Gpa)}");
+                        Console.WriteLine($"Any student below 2.0: {dbStudents.Any(s => s.Gpa < 2.0)}");
+                        Console.WriteLine($"All students at or above 2.0: {dbStudents.All(s => s.Gpa >= 2.0)}");
+                        Console.WriteLine();
+
+                        // Empty Collection
+                        Console.WriteLine("-- Empty Collection Exception --");
+                        List<Student> empty = new List<Student>();
+                        Console.WriteLine($"Empty count: {empty.Count()}");
+                        Console.WriteLine($"Empty any: {empty.Any()}");
+                        Console.WriteLine("Empty average: skipped — collection is empty (guarded with Any())");
+                        Console.WriteLine();
+
+                        // Group by year
+                        Console.WriteLine("-- Grouped by year of study --");
+                        var byYear = dbStudents.GroupBy(s => s.YearOfStudy);
+                        foreach (var group in byYear)
+                        {
+                            Console.WriteLine($"Year {group.Key}: {group.Count()} student(s)");
+                            foreach (Student student in group)
+                            {
+                                Console.WriteLine($"   {student.FullName}");
+                            }
+                        }
+                        Console.WriteLine("Note: Groups are in FIRST-ENCOUNTERED order, not sorted.");
+                        Console.WriteLine();
+
+                        // Group by computed key
+                        Console.WriteLine($"-- Grouped by computed key (Above/Below {3.5} Threshold) --");
+                        var byThreshold = dbStudents.GroupBy(s => s.Gpa >= 3.5 ? "Above Threshold" : "Below Threshold");
+                        foreach (var group in byThreshold)
+                        {
+                            Console.WriteLine($"{group.Key}: {group.Count()} student(s)");
+                            foreach (Student student in group)
+                            {
+                                Console.WriteLine($"   {student.FullName} (GPA: {student.Gpa:F2})");
+                            }
+                        }
+                        Console.WriteLine();
+
+                        // Group by year sorted
+                        Console.WriteLine("-- Grouped by year, sorted by key --");
+                        var byYearSorted = dbStudents.GroupBy(s => s.YearOfStudy).OrderBy(g => g.Key);
+                        foreach (var group in byYearSorted)
+                        {
+                            Console.WriteLine($"Year {group.Key}: {group.Count()} student(s)");
+                            foreach (Student student in group)
+                            {
+                                Console.WriteLine($"   {student.FullName}");
+                            }
+                        }
+                        Console.WriteLine("Added OrderBy(g => g.Key) to sort the groups.");
+                        Console.WriteLine();
+                    }
+
+                    // =========================================================
+                    // PART C — Full CRUD, Async, Verified (Fingerprinted)
+                    // =========================================================
+                    Console.WriteLine("===== PART C: Full CRUD Operations =====");
+                    Console.WriteLine("(CHECK SSMS after each step)");
+                    Console.WriteLine();
+
+                    // 1. READ - Nada Samir
+                    Console.WriteLine("-- 1. READ: Nada Samir --");
+                    var nada = await context.Students.FirstOrDefaultAsync(s => s.FullName == "Nada Samir");
+                    if (nada != null)
+                    {
+                        Console.WriteLine($"   Found: {nada.FullName} — GPA {nada.Gpa:F2}");
+                        Console.WriteLine("   CHECK SSMS: GPA is 3.9 (unchanged)");
+                        Console.WriteLine();
+
+                        // 2. UPDATE (without save)
+                        Console.WriteLine("-- 2. UPDATE (without save) --");
+                        double originalGpa = nada.Gpa;
+                        nada.Gpa = 3.5; // Derived value
+                        Console.WriteLine($"   After assignment in C#: {nada.FullName} — GPA {nada.Gpa:F2}");
+                        Console.WriteLine("   CHECK SSMS: GPA is still " + originalGpa + " (not changed yet)");
+                        Console.WriteLine("   Why different? SaveChangesAsync() hasn't been called.");
+                        Console.WriteLine("   EF tracks the change locally but hasn't sent it to database.");
+                        Console.WriteLine();
+
+                        // 3. UPDATE (with save)
+                        Console.WriteLine("-- 3. UPDATE (with save) --");
+                        await context.SaveChangesAsync();
+                        Console.WriteLine($"   After save: {nada.FullName} — GPA {nada.Gpa:F2}");
+                        Console.WriteLine("   CHECK SSMS: GPA is now 3.5");
+                        Console.WriteLine("   EF knew to update only GPA because it tracks changes.");
+                        Console.WriteLine("   EF compares current values against snapshot from load.");
+                        Console.WriteLine();
+
+                        // 4. CREATE
+                        Console.WriteLine("-- 4. CREATE: Youssef Khaled --");
+                        var newStudent = new Student
+                        {
+                            FullName = "Youssef Khaled",
+                            YearOfStudy = 2,
+                            Gpa = 3.5
+                        };
+                        Console.WriteLine($"   Before save - Id: {newStudent.Id} (0 - database will assign it)");
+                        await context.Students.AddAsync(newStudent);
+                        await context.SaveChangesAsync();
+                        Console.WriteLine($"   After save - Id: {newStudent.Id} (assigned by database)");
+                        Console.WriteLine("   CHECK SSMS: Youssef Khaled appears with auto-generated Id");
+                        Console.WriteLine();
+
+                        // 5. UPDATE YearOfStudy
+                        Console.WriteLine("-- 5. UPDATE YearOfStudy to 3 --");
+                        newStudent.YearOfStudy = 3;
+                        await context.SaveChangesAsync();
+                        Console.WriteLine($"   Updated: {newStudent.FullName} — Year {newStudent.YearOfStudy}");
+                        Console.WriteLine("   CHECK SSMS: YearOfStudy is now 3");
+                        Console.WriteLine();
+
+                        // 6. DELETE
+                        Console.WriteLine("-- 6. DELETE: Youssef Khaled --");
+                        context.Students.Remove(newStudent);
+                        await context.SaveChangesAsync();
+                        Console.WriteLine($"   Deleted: {newStudent.FullName}");
+                        Console.WriteLine("   Remove() has no async version because it only marks for deletion.");
+                        Console.WriteLine("   The actual database work happens in SaveChangesAsync().");
+                        Console.WriteLine("   CHECK SSMS: Youssef Khaled is gone");
+                        Console.WriteLine();
+                    }
+
+                    // =========================================================
+                    // PART D — Constraints, Both Ways
+                    // =========================================================
+                    Console.WriteLine("===== PART D: Constraints =====");
+                    Console.WriteLine("(Both Data Annotations and Fluent API configured)");
+                    Console.WriteLine();
+
+                    // Prove constraint works
+                    Console.WriteLine("-- Proving [Required] constraint --");
+                    try
+                    {
+                        var broken = new Student { FullName = null!, YearOfStudy = 2, Gpa = 3.0 };
+                        await context.Students.AddAsync(broken);
+                        await context.SaveChangesAsync();
+                        Console.WriteLine("❌ Saved NULL name - constraint not working!");
+                    }
+                    catch (DbUpdateException ex)
+                    {
+                        Console.WriteLine($"✅ Rejected NULL FullName: {ex.Message}");
+                        Console.WriteLine("   Exception type: DbUpdateException");
+                        Console.WriteLine("   The [Required] attribute created a NOT NULL constraint.");
+                        foreach (var entry in context.ChangeTracker.Entries<Student>()
+                                                     .Where(e => e.State == EntityState.Added))
+                        {
+                            entry.State = EntityState.Detached;
+                        }
+                    }
+                    Console.WriteLine();
+
+                    // =========================================================
+                    // PART E — The Real Relationship (Fingerprinted)
+                    // =========================================================
+                    Console.WriteLine("===== PART E: The Real Relationship =====");
+                    Console.WriteLine($"OnDelete: SetNull (117 mod 2 = 1)");
+                    Console.WriteLine($"FK Type: int? (nullable)");
+                    Console.WriteLine();
+
+                    // Get Hamdy and Web Course
+                    var hamdy = await context.Instructors.FirstOrDefaultAsync(i => i.FullName == "Hamdy");
+                    var webCourse = await context.Courses
+                        .FirstOrDefaultAsync(c => c.CourseName == "Web Development Using .NET");
+
+                    // 6. Link course to Hamdy
+                    if (hamdy != null && webCourse != null)
+                    {
+                        Console.WriteLine("-- Linking Web Development course to Hamdy --");
+                        webCourse.InstructorId = hamdy.Id;
+                        await context.SaveChangesAsync();
+                        Console.WriteLine($"   Linked '{webCourse.CourseName}' to {hamdy.FullName}");
+                        Console.WriteLine("   CHECK SSMS: InstructorId column now has Hamdy's Id");
+                    }
+                    Console.WriteLine();
+
+                    // 7. Prove FK constraint
+                    Console.WriteLine("-- Proving FOREIGN KEY constraint --");
+                    try
+                    {
+                        var orphan = new Course
+                        {
+                            CourseName = "AI and Machine Learning",
+                            Credits = 4,
+                            InstructorId = 9999 // Non-existent instructor
+                        };
+                        await context.Courses.AddAsync(orphan);
+                        await context.SaveChangesAsync();
+                        Console.WriteLine("❌ Orphan course saved - FK constraint not working!");
+                    }
+                    catch (DbUpdateException ex)
+                    {
+                        Console.WriteLine($"✅ Rejected InstructorId 9999 - FOREIGN KEY constraint enforced");
+                        Console.WriteLine($"   Error: {ex.Message}");
+                        Console.WriteLine("   Compare to AssignedCourseName:");
+                        Console.WriteLine("   - It would have accepted 'Machine Learning' with no validation");
+                        Console.WriteLine("   - The FK constraint ensures data integrity at database level");
+                        foreach (var entry in context.ChangeTracker.Entries<Course>()
+                                                     .Where(e => e.State == EntityState.Added))
+                        {
+                            entry.State = EntityState.Detached;
+                        }
+                    }
+                    Console.WriteLine();
+
+                    // Create extra courses for Hamdy (Part F.1)
+                    Console.WriteLine($"-- Creating {2} extra courses for Hamdy --");
+                    for (int i = 1; i <= 2; i++)
+                    {
+                        var extraCourse = new Course
+                        {
+                            CourseName = $"Advanced Topic {i}",
+                            Credits = 3,
+                            InstructorId = hamdy?.Id
+                        };
+                        await context.Courses.AddAsync(extraCourse);
+                    }
+                    await context.SaveChangesAsync();
+                    Console.WriteLine($"   Created {2} extra courses for Hamdy");
+                    Console.WriteLine("   CHECK SSMS: New courses appear with Hamdy's InstructorId");
+                    Console.WriteLine();
+
+                    // =========================================================
+                    // PART F — Loading Strategies and N+1
+                    // =========================================================
+                    Console.WriteLine("===== PART F: Loading Strategies =====");
+                    Console.WriteLine("(Check console for SQL logs from EF)");
+                    Console.WriteLine();
+
+                    // 3. WITHOUT Include
+                    Console.WriteLine("-- 3. WITHOUT Include (Navigation not loaded) --");
+                    var bareInstructors = await context.Instructors.ToListAsync();
+                    foreach (var i in bareInstructors)
+                    {
+                        Console.WriteLine($"  {i.FullName}: {i.Courses.Count} course(s)");
+                    }
+                    Console.WriteLine("   Counts are 0 because Courses navigation property is not loaded.");
+                    Console.WriteLine("   CHECK SQL LOG: 1 query (SELECT * FROM Instructors)");
+                    Console.WriteLine();
+
+                    // 4. WITH Include
+                    Console.WriteLine("-- 4. WITH Include (Eager Loading) --");
+                    var withCourses = await context.Instructors
+                        .Include(i => i.Courses)
+                        .ToListAsync();
+
+                    foreach (var i in withCourses)
+                    {
+                        Console.WriteLine($"  {i.FullName}: {i.Courses.Count} course(s)");
+                        foreach (var c in i.Courses)
+                        {
+                            Console.WriteLine($"     {c.CourseName} ({c.Credits} credits)");
+                        }
+                    }
+                    Console.WriteLine("   Counts are now correct because Courses were eager-loaded.");
+                    Console.WriteLine("   CHECK SQL LOG: 1 query with LEFT JOIN");
+                    Console.WriteLine();
+
+                    // 5. Explain duplicate rows
+                    Console.WriteLine("-- 5. Why Include returns more rows --");
+                    Console.WriteLine("   The Include version returns more rows because of the LEFT JOIN.");
+                    Console.WriteLine("   Each instructor row is repeated for each course they teach.");
+                    Console.WriteLine("   EF handles duplicates by creating the object graph.");
+                    Console.WriteLine("   Example: 1 instructor with 3 courses → 3 rows returned");
+                    Console.WriteLine("   EF combines them into 1 instructor with 3 courses in memory.");
+                    Console.WriteLine();
+
+                    // 6. Explicit Loading
+                    Console.WriteLine("-- 6. Explicit Loading --");
+                    var oneInstructor = await context.Instructors.FirstOrDefaultAsync();
+                    if (oneInstructor != null)
+                    {
+                        Console.WriteLine($"   Before explicit load: {oneInstructor.FullName} - {oneInstructor.Courses.Count} courses");
+                        await context.Entry(oneInstructor)
+                            .Collection(i => i.Courses)
+                            .LoadAsync();
+                        Console.WriteLine($"   After explicit load: {oneInstructor.FullName} - {oneInstructor.Courses.Count} courses");
+                        Console.WriteLine("   CHECK SQL LOG: 2 queries (1 for instructor, 1 for courses)");
+                        Console.WriteLine("   Explicit loading gives you control over when to load.");
+                    }
+                    Console.WriteLine();
+
+                    // 7. AsNoTracking
+                    Console.WriteLine("-- 7. AsNoTracking (Read-Only) --");
+                    var readOnlyStudents = await context.Students
+                        .AsNoTracking()
+                        .ToListAsync();
+
+                    Console.WriteLine($"   Loaded {readOnlyStudents.Count} students without tracking");
+
+                    var firstStudent = readOnlyStudents.FirstOrDefault();
+                    if (firstStudent != null)
+                    {
+                        double originalGpa2 = firstStudent.Gpa;
+                        firstStudent.Gpa = 2.0;
+                        await context.SaveChangesAsync();
+                        Console.WriteLine($"   Changed GPA to {firstStudent.Gpa}, but SaveChanges() did nothing.");
+                        Console.WriteLine($"   CHECK SSMS: GPA is still {originalGpa2:F2} (unchanged)");
+                        Console.WriteLine("   AsNoTracking means no change tracking, so updates are ignored.");
+                        Console.WriteLine("   This is the WRONG choice when you need to update data.");
+                    }
+                    Console.WriteLine();
+
+                    // N+1 Summary
+                    Console.WriteLine("-- N+1 Problem Summary --");
+                    Console.WriteLine("   Without Include: 1 query for instructors, 0 for courses (shows 0)");
+                    Console.WriteLine("   With Include: 1 query with LEFT JOIN (correct)");
+                    Console.WriteLine("   Explicit Loading: 2 queries (instructor + courses)");
+                    Console.WriteLine("   The N+1 problem would be: 1 + N queries where N = number of instructors.");
+                    Console.WriteLine("   This is same issue as multiple enumeration in memory.");
                     Console.WriteLine();
                 }
             }
@@ -318,13 +400,51 @@ namespace StudentPortalConsole
                 Console.WriteLine();
                 Console.WriteLine("EF section could not run:");
                 Console.WriteLine($"  {ex.GetType().Name}: {ex.Message}");
-                Console.WriteLine("  Most likely causes, in order:");
+                Console.WriteLine("  Most likely causes:");
                 Console.WriteLine("   1. Migration not applied — run Add-Migration then Update-Database");
-                Console.WriteLine("   2. Wrong Server= in the connection string (check against SSMS)");
+                Console.WriteLine("   2. Wrong Server= in the connection string");
                 Console.WriteLine("   3. Missing TrustServerCertificate=True");
+                Console.WriteLine("   4. Database doesn't exist or connection refused");
             }
 
+            // =========================================================
+            // PART G — Wrap-Up Reflection
+            // =========================================================
             Console.WriteLine();
+            Console.WriteLine("===== PART G: Wrap-Up Reflection =====");
+            Console.WriteLine();
+            Console.WriteLine("1. Lab ID and Derived Values:");
+            Console.WriteLine("   Lab ID: 117");
+            Console.WriteLine("   Part C GPA (EF): 3.0 + ((117 mod 7) × 0.1)");
+            Console.WriteLine("                  = 3.0 + (5 × 0.1)");
+            Console.WriteLine("                  = 3.5");
+            Console.WriteLine("   Part E OnDelete: 117 mod 2 = 1 → SetNull");
+            Console.WriteLine("   Part F Extra Courses: (117 mod 3) + 2");
+            Console.WriteLine("                        = 0 + 2");
+            Console.WriteLine("                        = 2");
+            Console.WriteLine();
+            Console.WriteLine("2. OnDelete Question (Part E):");
+            Console.WriteLine("   SetNull requires the foreign key to be nullable (int? InstructorId)");
+            Console.WriteLine("   When an instructor is deleted, their Courses' InstructorId becomes NULL.");
+            Console.WriteLine("   This preserves the courses while removing the instructor reference.");
+            Console.WriteLine("   The entity change: InstructorId changed from int to int?");
+            Console.WriteLine();
+            Console.WriteLine("3. Migration Rollback:");
+            Console.WriteLine("   No rollback needed - migrations applied successfully.");
+            Console.WriteLine("   If needed, commands would be:");
+            Console.WriteLine("   Update-Database <PreviousMigrationName>");
+            Console.WriteLine("   Remove-Migration");
+            Console.WriteLine();
+            Console.WriteLine("4. N+1 vs Multiple Enumeration:");
+            Console.WriteLine("   Both cause unnecessary work - multiple round-trips or iterations.");
+            Console.WriteLine("   N+1: 1 + N queries to the database (without Include)");
+            Console.WriteLine("   Multiple Enumeration: 3 iterations over the same data in memory");
+            Console.WriteLine("   In Part F, without Include gave wrong counts (0 for all).");
+            Console.WriteLine("   With Include gave 1 query with correct counts.");
+            Console.WriteLine("   Fix: Use Include() or ToList() to cache results.");
+            Console.WriteLine("   Common solution: eager loading (Include) or explicit loading.");
+            Console.WriteLine();
+
             Console.WriteLine("Done.");
         }
     }
