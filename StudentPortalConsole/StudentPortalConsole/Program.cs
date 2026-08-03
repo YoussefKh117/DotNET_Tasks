@@ -16,6 +16,15 @@ namespace StudentPortalConsole
             // Student: Youssef Khaled
             // Lab ID: 117
             // =========================================================
+
+            // PART A — Setup Confirmation
+            // Ran Session_14_PreInit.sql in SSMS:
+            //   - Database found: ITI_StudentPortalDB_EF
+            //   - Students table: 4 rows (Nada Samir, Yara Adel, Kareem Fouad, + 1 more)
+            //   - AssignedCourseName column: present (before Part E removes it)
+            //   - Migrations already applied: 2 (InitialCreate, AddEmailToStudent)
+
+
             Console.WriteLine("===== LAB 14 — EF Core CRUD, Relationships, and Loading =====");
             Console.WriteLine($"Student: Youssef Khaled");
             Console.WriteLine($"Lab ID: 117");
