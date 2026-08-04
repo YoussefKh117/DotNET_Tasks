@@ -1,0 +1,38 @@
+﻿@model List<Lab15_StudentPortalWeb.Models.Student>
+
+<h2>Student Portal — Build #345</h2>
+
+<hr />
+
+<h4>Owner: @ViewBag.Owner</h4>
+
+<h4>Stamp A: @ViewBag.StampA</h4>
+
+<h4>Stamp B: @ViewBag.StampB</h4>
+
+<hr />
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Year</th>
+            <th>GPA</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.FullName</td>
+                <td>@student.YearOfStudy</td>
+                <td>@student.Gpa.ToString("F2")</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
