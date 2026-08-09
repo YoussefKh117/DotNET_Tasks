@@ -5,18 +5,30 @@
 <table class="table table-bordered">
     <thead>
         <tr>
+            <th>ID</th>
             <th>Full Name</th>
             <th>Year</th>
             <th>GPA</th>
+            <th>Actions</th> 
         </tr>
     </thead>
     <tbody>
         @foreach (var s in Model)
         {
             <tr>
+                <td>@s.Id</td> 
                 <td>@s.FullName</td>
                 <td>@s.YearOfStudy</td>
                 <td>@s.Gpa</td>
+
+                <td>
+                    <a asp-controller="Students"
+                       asp-action="Edit"
+                       asp-route-id="@s.Id"
+                       class="btn btn-warning">
+                        Edit
+                    </a>
+                </td>
             </tr>
         }
     </tbody>

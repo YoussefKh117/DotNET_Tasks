@@ -1,11 +1,12 @@
+using Lab15_StudentPortalWeb.Constraints;
+using Lab15_StudentPortalWeb.Middleware;
 using Lab15_StudentPortalWeb.Models;
 using Lab15_StudentPortalWeb.Services;
-using Lab15_StudentPortalWeb.Constraints;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 // LAB 16 — Lab ID: 35 | MAX_YEAR = 4 | MIN_GPA = 3.5 | INTAKE_CODE = itiC
-// The default route is placed last so it does not override more specific routes.
+// LAB 17 — Lab ID: 35 | MIN_GPA_EDIT = 2.0 | MAX_YEAR_EDIT = 4
 
 namespace Lab15_StudentPortalWeb
 {
@@ -15,10 +16,11 @@ namespace Lab15_StudentPortalWeb
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            // =========================
+            // Services
+            // =========================
             builder.Services.AddControllersWithViews();
 
-            // Register DbContext (Dependency Injection)
             builder.Services.AddDbContext<StudentPortalContext>(options =>
             {
                 options.UseSqlServer(
@@ -27,16 +29,20 @@ namespace Lab15_StudentPortalWeb
                 options.LogTo(Console.WriteLine, LogLevel.Information);
             });
 
-            // Lab ID = 35
-            // 35 % 3 = 2 -> Singleton
+            // Singleton service (Lab 16)
             builder.Services.AddSingleton<IYoussefStampService, YoussefStampService>();
+
+            // Custom route constraint
             builder.Services.Configure<RouteOptions>(options =>
             {
                 options.ConstraintMap.Add("intakecode", typeof(IntakeCodeConstraint));
             });
+
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // =========================
+            // Middleware Pipeline
+            // =========================
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
@@ -50,50 +56,57 @@ namespace Lab15_StudentPortalWeb
             app.UseAuthorization();
 
             // Static files
-            app.MapStaticAssets();
+            //app.MapStaticAssets();
+            app.UseStaticFiles();
+            // =========================
+            // Custom Middleware (Part F)
+            // =========================
+            //app.Use(async (context, next) =>
+            //{
+            //    var logger = context.RequestServices
+            //        .GetRequiredService<ILogger<Program>>();
 
-            // ============================
-            // Part F Middleware
-            // (Moved after MapStaticAssets)
-            // ============================
-            app.Use(async (context, next) =>
-            {
-                Console.WriteLine($"[START] {context.Request.Path}");
+            //    logger.LogInformation($"[START] {context.Request.Path}");
 
-                if (context.Request.Path.Value != null &&
-                    context.Request.Path.Value.Contains("/audit-35"))
-                {
-                    Console.WriteLine($"[AUDIT] Youssef Khaled saw a request for {context.Request.Path}");
-                }
+            //    if (context.Request.Path.Value != null &&
+            //        context.Request.Path.Value.Contains("/audit-35"))
+            //    {
+            //        logger.LogWarning($"[AUDIT] Youssef Khaled saw a request for {context.Request.Path}");
+            //    }
 
-                await next();
+            //    await next();
 
-                Console.WriteLine($"[END] {context.Request.Path}");
-            });
+            //    logger.LogInformation($"[END] {context.Request.Path}");
+            //});
+            app.UseMiddleware<RequestAuditMiddleware>();
+            app.MapGet("/audit-35/test", () => "Audit Route Works 🔥");
+            // =========================
+            // Routes
+            // =========================
 
-            // Part B - roster
+            // /roster
             app.MapControllerRoute(
                 name: "roster",
                 pattern: "roster",
                 defaults: new { controller = "Students", action = "Index" });
 
+            // /students/top/1 → 4
             app.MapControllerRoute(
-            name: "topStudents",
-            pattern: "students/top/{count:int:range(1,4)}",
-            defaults: new { controller = "Students", action = "Top" });
+                name: "topStudents",
+                pattern: "students/top/{count:int:range(1,4)}",
+                defaults: new { controller = "Students", action = "Top" });
 
-            // intake route
+            // /students/intake/itiC
             app.MapControllerRoute(
                 name: "intakeStudents",
                 pattern: "students/intake/{code:intakecode}",
                 defaults: new { controller = "Students", action = "Intake" });
 
-            // Default route
+            // Default
             app.MapControllerRoute(
-                name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
-                .WithStaticAssets();
-
+            name: "default",
+            pattern: "{controller=Home}/{action=Index}/{id?}");
+            //.WithStaticAssets();
 
             app.Run();
         }

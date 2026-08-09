@@ -13,6 +13,9 @@ namespace Lab15_StudentPortalWeb.Controllers
             _context = context;
         }
 
+        // =========================
+        // INDEX
+        // =========================
         public async Task<IActionResult> Index()
         {
             var students = await _context.Students
@@ -23,6 +26,9 @@ namespace Lab15_StudentPortalWeb.Controllers
             return View(students);
         }
 
+        // =========================
+        // TOP
+        // =========================
         public async Task<IActionResult> Top(int count)
         {
             var students = await _context.Students
@@ -33,13 +39,19 @@ namespace Lab15_StudentPortalWeb.Controllers
             return View("Index", students);
         }
 
+        // =========================
+        // INTAKE
+        // =========================
         public async Task<IActionResult> Intake(string code)
         {
             var students = await _context.Students.ToListAsync();
             return View("Index", students);
         }
 
-        [Route("about/youssef")] 
+        // =========================
+        // ABOUT
+        // =========================
+        [Route("about/youssef")]
         public async Task<IActionResult> About([FromQuery] double? minGpa)
         {
             double gpa = minGpa ?? 3.5;
@@ -50,6 +62,73 @@ namespace Lab15_StudentPortalWeb.Controllers
                 .ToListAsync();
 
             return View("Index", students);
+        }
+
+        // =========================
+        // GET: EDIT
+        // =========================
+        public async Task<IActionResult> Edit(int id)
+        {
+            var student = await _context.Students.FindAsync(id);
+
+            if (student == null)
+                return NotFound();
+
+            return View(student);
+        }
+
+        // =========================
+        // POST: EDIT
+        // =========================
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, Student student)
+        {
+            if (id != student.Id || !ModelState.IsValid)
+            {
+                return View(student);
+            }
+
+            _context.Students.Update(student);
+            await _context.SaveChangesAsync();
+
+            TempData["Message"] = $"Student {student.FullName} updated successfully";
+
+            return RedirectToAction("YoussefConfirmed", new { id = student.Id });
+        }
+
+        // =========================
+        // CREATE
+        // =========================
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Create(Student student)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Students.Add(student);
+                _context.SaveChanges();
+
+                return RedirectToAction("Index");
+            }
+
+            return View(student);
+        }
+
+        // =========================
+        // PART E 
+        // =========================
+        public async Task<IActionResult> YoussefConfirmed(int id)
+        {
+            var student = await _context.Students.FindAsync(id);
+
+            if (student == null)
+                return NotFound();
+
+            return View("Details", student);
         }
     }
 }
