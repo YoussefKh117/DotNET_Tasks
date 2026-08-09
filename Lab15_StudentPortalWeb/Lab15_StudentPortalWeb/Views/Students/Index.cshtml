@@ -1,0 +1,23 @@
+﻿@model List<Lab15_StudentPortalWeb.Models.Student>
+
+<h2>Students Roster</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Year</th>
+            <th>GPA</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.FullName</td>
+                <td>@s.YearOfStudy</td>
+                <td>@s.Gpa</td>
+            </tr>
+        }
+    </tbody>
+</table>

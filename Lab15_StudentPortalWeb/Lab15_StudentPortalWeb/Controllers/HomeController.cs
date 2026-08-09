@@ -35,5 +35,11 @@ namespace Lab15_StudentPortalWeb.Controllers
 
             return View(students);
         }
+
+        public IActionResult Privacy(string code)
+        {
+            ViewBag.Code = code;
+            return View();
+        }
     }
 }
