@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Lab15_StudentPortalWeb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d759c6b69efb6377f2afeaec5814e67faecaf3be")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6502961d9baa38eedea82a0685644a70a014818c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Lab15_StudentPortalWeb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Lab15_StudentPortalWeb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

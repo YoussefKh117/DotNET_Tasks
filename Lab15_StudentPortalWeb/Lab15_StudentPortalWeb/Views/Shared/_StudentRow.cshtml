@@ -1,0 +1,35 @@
+﻿@model Student
+
+@* LAB 18 — Lab ID: 35 | CHIP_YEAR = 4 | CHIP_LABEL = Final
+   Model is one Student here because this partial declares @model Student.
+   Index.cshtml declares @model List<Student>, so Model there is a list.
+*@
+
+<tr>
+    <td>@Model.Id</td>
+
+    <td>
+        <a asp-controller="Students"
+           asp-action="Details"
+           asp-route-id="@Model.Id">
+            @Model.FullName
+        </a>
+    </td>
+
+    <td>
+        <year-chip for="@Model.YearOfStudy" />
+    </td>
+
+    <td>
+        <gpa-badge for="@Model.Gpa" />
+    </td>
+
+    <td>
+        <a asp-controller="Students"
+           asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-warning">
+            Edit
+        </a>
+    </td>
+</tr>

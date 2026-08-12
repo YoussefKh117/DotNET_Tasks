@@ -1,6 +1,40 @@
 ﻿@model List<Lab15_StudentPortalWeb.Models.Student>
 
+@{
+    ViewData["Title"] = "Students Roster";
+}
+
 <h2>Students Roster</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+<div class="mb-3">
+    <a asp-controller="Students"
+       asp-action="Create"
+       class="btn btn-success">
+        Add Student
+    </a>
+
+    <a href="/students/year/4"
+       class="btn btn-primary">
+        Year 4
+    </a>
+
+    <a href="/students/honours/first"
+       class="btn btn-warning">
+        First Honours
+    </a>
+
+    <a href="/students/search?name=a"
+       class="btn btn-info">
+        Search
+    </a>
+</div>
 
 <table class="table table-bordered">
     <thead>
@@ -9,27 +43,14 @@
             <th>Full Name</th>
             <th>Year</th>
             <th>GPA</th>
-            <th>Actions</th> 
+            <th>Actions</th>
         </tr>
     </thead>
-    <tbody>
-        @foreach (var s in Model)
-        {
-            <tr>
-                <td>@s.Id</td> 
-                <td>@s.FullName</td>
-                <td>@s.YearOfStudy</td>
-                <td>@s.Gpa</td>
 
-                <td>
-                    <a asp-controller="Students"
-                       asp-action="Edit"
-                       asp-route-id="@s.Id"
-                       class="btn btn-warning">
-                        Edit
-                    </a>
-                </td>
-            </tr>
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <partial name="_StudentRow" model="student" />
         }
     </tbody>
 </table>

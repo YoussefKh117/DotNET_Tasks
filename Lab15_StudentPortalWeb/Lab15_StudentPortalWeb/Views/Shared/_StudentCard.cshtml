@@ -1,0 +1,34 @@
+﻿@model Lab15_StudentPortalWeb.Models.Student
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">
+            @Model.FullName
+        </h5>
+
+        <p class="card-text">
+            <strong>ID:</strong> @Model.Id
+        </p>
+
+        <p class="card-text">
+            <strong>Year:</strong>
+            <year-chip for="@Model.YearOfStudy" />
+        </p>
+
+        <p class="card-text">
+            <strong>GPA:</strong>
+            <gpa-badge for="@Model.Gpa" />
+        </p>
+
+        <p class="card-text">
+            <strong>Email:</strong> @Model.Email
+        </p>
+
+        <a asp-controller="Students"
+           asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-warning">
+            Edit
+        </a>
+    </div>
+</div>

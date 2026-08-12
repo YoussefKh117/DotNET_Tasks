@@ -1,17 +1,15 @@
 ﻿@model Lab15_StudentPortalWeb.Models.Student
 
+@{
+    ViewData["Title"] = "Student Details";
+}
+
 <h2>Student Details</h2>
 
-<div class="mb-3">
-    <strong>Name:</strong> @Model.FullName
-</div>
+<partial name="_StudentCard" model="Model" />
 
-<div class="mb-3">
-    <strong>Year:</strong> @Model.YearOfStudy
-</div>
-
-<div class="mb-3">
-    <strong>GPA:</strong> @Model.Gpa
-</div>
-
-<a asp-action="Index" class="btn btn-primary">Back</a>
+<a asp-controller="Students"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Back to Roster
+</a>
